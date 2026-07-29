@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Phone, UtensilsCrossed, ChevronDown, Clock, MapPin } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Phone, UtensilsCrossed, ChevronDown, MapPin } from 'lucide-react'
 import { useLang } from '../context/LanguageContext.jsx'
 import { HERO, UI, FACTS, MARQUEE } from '../i18n/content.js'
 import { asset, Ornament } from './ui/Primitives.jsx'
@@ -17,18 +18,22 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative min-h-[100svh] overflow-hidden">
-      {/* Calligraphy backdrop */}
+      {/* Calligraphy backdrop.
+          The source art is a deep teal square; the filter walks it back into the
+          site's warm gold-on-night palette, and object-center keeps the Syria
+          silhouette middle-framed when a wide viewport crops the square. */}
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 will-change-transform">
         <img
-          src={asset('calligraphy.jpg')}
+          src={asset('syria-free.jpg')}
           alt=""
           aria-hidden="true"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
+          style={{ filter: 'sepia(0.35) saturate(0.75) hue-rotate(-12deg)' }}
         />
       </motion.div>
 
       {/* Tone + vignette */}
-      <div className="absolute inset-0 bg-night-900/55" />
+      <div className="absolute inset-0 bg-night-900/65" />
       <div className="absolute inset-0 bg-gradient-to-b from-night-900/85 via-night-900/35 to-night-900" />
       <div
         className="absolute inset-0"
@@ -55,7 +60,7 @@ export default function Hero() {
         {/* Restaurant name — word-by-word reveal.
             Arabic is cursive: splitting a word into per-character spans breaks
             the contextual letter joining, so the unit of animation is the word. */}
-        <h1 className="font-display mt-7 text-[clamp(3rem,13vw,9rem)] leading-[1.25] text-cream-50">
+        <h1 className="font-display mt-7 text-[clamp(3rem,13vw,9rem)] font-bold leading-[1.15] text-cream-50">
           <span className="sr-only">{t(HERO.title)}</span>
           <span aria-hidden="true" className="flex flex-wrap justify-center gap-x-[0.28em]">
             {t(HERO.title)
@@ -115,36 +120,16 @@ export default function Hero() {
             <Phone size={16} />
             {t(UI.reserve)}
           </a>
-          <button
-            onClick={() => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-ghost w-full sm:w-auto"
-          >
+          <Link to="/menu" className="btn-ghost w-full sm:w-auto">
             <UtensilsCrossed size={16} />
             {t(UI.viewMenu)}
-          </button>
+          </Link>
         </motion.div>
-
-        {/* Quick facts */}
-        <motion.dl
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.75, duration: 0.9 }}
-          className="mt-16 grid w-full max-w-2xl grid-cols-3 divide-x divide-gold-500/20 rounded-2xl border border-gold-500/15 bg-night-900/40 py-5 backdrop-blur-md rtl:divide-x-reverse"
-        >
-          {HERO.stats.map((s) => (
-            <div key={s.label.en} className="px-2 text-center">
-              <dt className="font-display text-2xl text-gold-300 sm:text-3xl">{t(s.value)}</dt>
-              <dd className="font-eyebrow mt-1.5 text-[0.6rem] uppercase tracking-widest text-cream-300/65 sm:text-[0.68rem]">
-                {t(s.label)}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </motion.div>
 
       {/* Scroll cue */}
       <motion.button
-        onClick={() => document.getElementById('story')?.scrollIntoView({ behavior: 'smooth' })}
+        onClick={() => document.getElementById('explore')?.scrollIntoView({ behavior: 'smooth' })}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.1, duration: 1 }}

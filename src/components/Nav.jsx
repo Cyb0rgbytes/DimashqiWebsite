@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, Phone, Languages } from 'lucide-react'
 import { useLang } from '../context/LanguageContext.jsx'
 import { NAV, UI, BRAND, FACTS } from '../i18n/content.js'
@@ -9,7 +10,7 @@ export default function Nav() {
   const { t, lang, toggle } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('home')
+  const { pathname } = useLocation()
 
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
@@ -21,22 +22,6 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the nav link for whichever section owns the viewport.
-  useEffect(() => {
-    const sections = NAV.map((n) => document.getElementById(n.id)).filter(Boolean)
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(visible.target.id)
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: [0.05, 0.25, 0.5] },
-    )
-    sections.forEach((s) => observer.observe(s))
-    return () => observer.disconnect()
-  }, [])
-
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
@@ -44,10 +29,8 @@ export default function Nav() {
     }
   }, [open])
 
-  const go = (id) => {
-    setOpen(false)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  // Close the drawer whenever a link actually takes us somewhere.
+  useEffect(() => setOpen(false), [pathname])
 
   return (
     <>
@@ -63,37 +46,52 @@ export default function Nav() {
       >
         <nav className="shell flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
           {/* Wordmark */}
-          <button onClick={() => go('home')} className="group flex items-center gap-3 text-start">
+          <Link to="/" className="group flex items-center gap-3 text-start">
             <Seal />
             <span className="leading-tight">
-              <span className="font-display block text-lg leading-[1.6] text-gilded sm:text-xl">
+              <span className="font-display block text-lg font-bold leading-[1.35] text-gilded sm:text-xl">
                 {t(BRAND).name}
               </span>
               <span className="font-eyebrow block text-[0.6rem] uppercase tracking-widest2 text-cream-300/60">
                 {lang === 'ar' ? 'Abu Dhabi' : 'أبوظبي'}
               </span>
             </span>
-          </button>
+          </Link>
 
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          {/* Desktop tabs — a bordered rail so the row reads as page tabs, and
+              real <a href> so hover previews the URL and middle-click works. */}
+          <ul className="hidden items-center gap-0.5 rounded-full border border-gold-500/15 bg-night-900/40 p-1 backdrop-blur-md lg:flex">
             {NAV.map((item) => (
               <li key={item.id}>
-                <button
-                  onClick={() => go(item.id)}
-                  className={`relative rounded-full px-4 py-2 text-sm transition-colors duration-300 ${
-                    active === item.id ? 'text-gold-300' : 'text-cream-200/75 hover:text-cream-50'
-                  }`}
+                <NavLink
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `relative block rounded-full px-3.5 py-2 text-sm transition-colors duration-300 ${
+                      isActive ? 'text-gold-300' : 'text-cream-200/75 hover:text-cream-50'
+                    }`
+                  }
                 >
-                  {t(item)}
-                  {active === item.id && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full border border-gold-500/35 bg-gold-500/10"
-                      transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                    />
+                  {({ isActive }) => (
+                    <>
+                      {t(item)}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-pill"
+                          className="absolute inset-0 -z-10 rounded-full border border-gold-500/35 bg-gold-500/10"
+                          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                        />
+                      )}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-underline"
+                          className="absolute inset-x-4 bottom-[5px] h-[2px] rounded-full bg-gradient-to-r from-transparent via-gold-400 to-transparent"
+                          transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                        />
+                      )}
+                    </>
                   )}
-                </button>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -148,7 +146,7 @@ export default function Nav() {
               className="absolute inset-y-0 end-0 flex w-[82%] max-w-sm flex-col border-s border-gold-500/20 bg-night-800 p-7"
             >
               <div className="flex items-center justify-between">
-                <span className="font-display text-xl text-gilded">{t(BRAND).short}</span>
+                <span className="font-display text-xl font-bold text-gilded">{t(BRAND).short}</span>
                 <button
                   onClick={() => setOpen(false)}
                   className="rounded-full border border-gold-500/35 p-2 text-cream-100"
@@ -166,14 +164,23 @@ export default function Nav() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.06 * i + 0.1, duration: 0.5 }}
                   >
-                    <button
-                      onClick={() => go(item.id)}
-                      className={`font-display w-full border-b border-cream-300/10 py-4 text-start text-2xl transition-colors ${
-                        active === item.id ? 'text-gold-300' : 'text-cream-100'
-                      }`}
+                    <NavLink
+                      to={item.path}
+                      end={item.path === '/'}
+                      onClick={() => setOpen(false)}
+                      className={({ isActive }) =>
+                        `font-display flex w-full items-center justify-between border-b border-cream-300/10 py-4 text-start text-2xl transition-colors ${
+                          isActive ? 'text-gold-300' : 'text-cream-100'
+                        }`
+                      }
                     >
-                      {t(item)}
-                    </button>
+                      {/* The path is shown deliberately: it tells you these
+                          entries are pages, not scroll positions. */}
+                      <span>{t(item)}</span>
+                      <span className="font-eyebrow num-ltr text-[0.6rem] uppercase tracking-widest text-cream-300/35">
+                        {item.path}
+                      </span>
+                    </NavLink>
                   </motion.li>
                 ))}
               </ul>

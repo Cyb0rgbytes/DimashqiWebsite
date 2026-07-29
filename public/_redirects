@@ -1,0 +1,3 @@
+# Netlify / Cloudflare Pages: hand every path to the SPA so /menu, /visit …
+# resolve on a hard refresh instead of 404ing.
+/*    /index.html   200

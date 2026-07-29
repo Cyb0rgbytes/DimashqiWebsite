@@ -20,27 +20,23 @@ export const FACTS = {
     en: 'Airport Rd — Al Manhal — W15 02 — Abu Dhabi',
   },
   hours: {
-    ar: 'كل يوم من ٨ صباحاً حتى ٣ فجراً',
-    en: 'Every day from 8AM until 3AM',
+    ar: 'كل يوم من ٨ صباحاً حتى ٢ فجراً',
+    en: 'Every day from 8AM until 2AM',
   },
   // Arabic strings avoid bare en-dashes between numerals: in an RTL line the
-  // dash is bidi-neutral and flips the range to read "٥٠–١". Words instead.
-  hoursShort: { ar: 'من ٨ ص حتى ٣ ف', en: '8AM — 3AM' },
-  price: {
-    ar: 'من ١ إلى ٥٠ درهماً للشخص',
-    en: '1–50 AED per person',
-  },
-  priceShort: { ar: '١ إلى ٥٠ د.إ', en: '1–50 AED' },
+  // dash is bidi-neutral and flips the range to read "٢–٨". Words instead.
+  hoursShort: { ar: 'من ٨ ص حتى ٢ ف', en: '8AM — 2AM' },
 }
 
+/** Every nav entry is a real route: `id` doubles as the section element id. */
 export const NAV = [
-  { id: 'home', ar: 'الرئيسية', en: 'Home' },
-  { id: 'story', ar: 'حكايتنا', en: 'Our Story' },
-  { id: 'highlights', ar: 'مميزاتنا', en: 'Highlights' },
-  { id: 'gallery', ar: 'من مطبخنا', en: 'From Our Kitchen' },
-  { id: 'menu', ar: 'قائمة الطعام', en: 'Menu' },
-  { id: 'experience', ar: 'التجربة', en: 'Experience' },
-  { id: 'visit', ar: 'زورونا', en: 'Visit Us' },
+  { id: 'home', path: '/', ar: 'الرئيسية', en: 'Home' },
+  { id: 'story', path: '/story', ar: 'حكايتنا', en: 'Our Story' },
+  { id: 'highlights', path: '/highlights', ar: 'مميزاتنا', en: 'Highlights' },
+  { id: 'gallery', path: '/gallery', ar: 'من مطبخنا', en: 'From Our Kitchen' },
+  { id: 'menu', path: '/menu', ar: 'قائمة الطعام', en: 'Menu' },
+  { id: 'experience', path: '/experience', ar: 'التجربة', en: 'Experience' },
+  { id: 'visit', path: '/visit', ar: 'زورونا', en: 'Visit Us' },
 ]
 
 export const UI = {
@@ -71,10 +67,53 @@ export const HERO = {
     ar: 'من قلب دمشق القديمة إلى مائدتك في أبوظبي — فطور شامي، مشاوٍ على الفحم، حلويات وقهوة عربية تُقدَّم بضيافةٍ ملكية من الصباح حتى آخر الليل.',
     en: 'From the heart of old Damascus to your table in Abu Dhabi — Levantine breakfasts, charcoal grills, desserts and Arabic coffee, served with royal hospitality from morning until the small hours.',
   },
-  stats: [
-    { value: { ar: '٨ ص — ٣ ف', en: '8AM — 3AM' }, label: { ar: 'يومياً', en: 'Daily' } },
-    { value: { ar: '١ — ٥٠', en: '1–50' }, label: { ar: 'درهم للشخص', en: 'AED per person' } },
-    { value: { ar: '٦', en: '6' }, label: { ar: 'خيارات خدمة', en: 'Service options' } },
+}
+
+/** Home-page cards that lead to each inner page. */
+export const EXPLORE = {
+  eyebrow: { ar: 'تصفّح الموقع', en: 'Explore the Site' },
+  title: { ar: 'من أين تبدأ؟', en: 'Where Would You Like to Begin?' },
+  body: {
+    ar: 'كل قسم له صفحته الخاصة — اختر ما يعنيك وسننقلك إليه مباشرة.',
+    en: 'Every section has a page of its own — pick what interests you and we will take you straight there.',
+  },
+  cards: [
+    {
+      id: 'story',
+      icon: 'BookOpen',
+      title: { ar: 'حكايتنا', en: 'Our Story' },
+      body: { ar: 'من أزقة دمشق القديمة إلى مائدتك في أبوظبي.', en: 'From the alleys of old Damascus to your table in Abu Dhabi.' },
+    },
+    {
+      id: 'highlights',
+      icon: 'Sparkles',
+      title: { ar: 'مميزاتنا', en: 'Highlights' },
+      body: { ar: 'قهوة عربية، حلويات شامية، وتشكيلة شاي مميزة.', en: 'Arabic coffee, Levantine sweets and a fine tea selection.' },
+    },
+    {
+      id: 'gallery',
+      icon: 'Images',
+      title: { ar: 'من مطبخنا', en: 'From Our Kitchen' },
+      body: { ar: 'صور أطباقنا كما تصل إلى الطاولة تماماً.', en: 'Our dishes photographed exactly as they reach the table.' },
+    },
+    {
+      id: 'menu',
+      icon: 'UtensilsCrossed',
+      title: { ar: 'قائمة الطعام', en: 'The Menu' },
+      body: { ar: 'القائمة كاملة بالعربية والإنجليزية، صفحة صفحة.', en: 'The complete menu in Arabic and English, page by page.' },
+    },
+    {
+      id: 'experience',
+      icon: 'ConciergeBell',
+      title: { ar: 'التجربة', en: 'The Experience' },
+      body: { ar: 'الخدمة والأجواء ووسائل الدفع ومواقف السيارات.', en: 'Service, atmosphere, payments and parking.' },
+    },
+    {
+      id: 'visit',
+      icon: 'MapPin',
+      title: { ar: 'زورونا', en: 'Visit Us' },
+      body: { ar: 'العنوان والخريطة وساعات العمل ورقم الهاتف.', en: 'Address, map, opening hours and phone number.' },
+    },
   ],
 }
 
@@ -303,14 +342,13 @@ export const VISIT = {
   eyebrow: { ar: 'زورونا', en: 'Visit Us' },
   title: { ar: 'نراكم على الطاولة', en: 'We’ll See You at the Table' },
   body: {
-    ar: 'أبوابنا مفتوحة كل يوم من الثامنة صباحاً حتى الثالثة فجراً. للحجز أو الطلب، اتصلوا بنا مباشرة.',
-    en: 'Our doors are open every day from 8AM until 3AM. To reserve or order, give us a call.',
+    ar: 'أبوابنا مفتوحة كل يوم من الثامنة صباحاً حتى الثانية فجراً. للحجز أو الطلب، اتصلوا بنا مباشرة.',
+    en: 'Our doors are open every day from 8AM until 2AM. To reserve or order, give us a call.',
   },
   cards: {
     address: { ar: 'العنوان', en: 'Address' },
     hours: { ar: 'ساعات العمل', en: 'Opening Hours' },
     phone: { ar: 'الهاتف', en: 'Phone' },
-    price: { ar: 'متوسط السعر', en: 'Price Range' },
     plusCode: { ar: 'الرمز الموقعي', en: 'Plus Code' },
   },
 }

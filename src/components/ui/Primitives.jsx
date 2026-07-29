@@ -34,6 +34,14 @@ export function Reveal({ children, className = '', delay = 0, y = 34, once = tru
   )
 }
 
+/**
+ * Top clearance for an inner page. The sections were written to sit under a
+ * full-bleed hero, so none of them reserve room for the fixed header.
+ */
+export function PageShell({ children, className = '' }) {
+  return <div className={`pt-24 sm:pt-28 ${className}`}>{children}</div>
+}
+
 /* ---------- brand marks ---------- */
 
 /**
@@ -94,7 +102,7 @@ export function SectionHeading({ eyebrow, title, body, align = 'center', classNa
         </p>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="font-display mt-4 text-4xl leading-[1.5] text-cream-50 sm:text-5xl md:text-6xl">
+        <h2 className="font-display mt-4 text-4xl leading-[1.3] text-cream-50 sm:text-5xl md:text-6xl">
           <span className="text-gilded">{t(title)}</span>
         </h2>
       </Reveal>

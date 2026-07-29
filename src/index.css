@@ -61,12 +61,16 @@
 }
 
 @layer components {
-  /* Display type — swaps calligraphic Arabic for a Garamond in English */
+  /* Display type — geometric Kufi, chosen to match the lettering in logo.jpg:
+     flat baseline, uniform monoline stroke, circular stacked dots. Swaps to a
+     Garamond in English, where Reem Kufi has no Latin of its own worth using. */
   .font-display {
-    font-family: 'Aref Ruqaa', 'Cormorant Garamond', serif;
+    font-family: 'Reem Kufi', 'Cormorant Garamond', sans-serif;
+    font-weight: 600;
   }
   html[data-lang='en'] .font-display {
-    font-family: 'Cormorant Garamond', 'Aref Ruqaa', serif;
+    font-family: 'Cormorant Garamond', 'Reem Kufi', serif;
+    font-weight: 500;
   }
 
   .font-body-serif {
@@ -76,11 +80,13 @@
     font-family: 'Cormorant Garamond', 'Amiri', serif;
   }
 
+  /* Display is Reem Kufi now, so the eyebrow can no longer be — two tiers in the
+     same family flattens the hierarchy. Tajawal is the neutral counterpoint. */
   .font-eyebrow {
-    font-family: 'Reem Kufi', 'Jost', sans-serif;
+    font-family: 'Tajawal', 'Jost', sans-serif;
   }
   html[data-lang='en'] .font-eyebrow {
-    font-family: 'Jost', 'Reem Kufi', sans-serif;
+    font-family: 'Jost', 'Tajawal', sans-serif;
   }
 
   /* Arabic is cursive — letter-spacing pulls the joins apart and turns a word
@@ -106,13 +112,13 @@
     color: transparent;
     animation: sheen 8s linear infinite;
     /* An inline box paints its background over the font's content area only, so
-       Aref Ruqaa's tall ascenders and deep descenders fall outside the gradient
-       and vanish. inline-block makes the paint area follow the line box, and the
-       padding buys headroom for the extremes — cancelled by the negative margin
-       so nothing shifts. */
+       tall ascenders and deep descenders fall outside the gradient and vanish.
+       inline-block makes the paint area follow the line box, and the padding
+       buys headroom — cancelled by the negative margin so nothing shifts.
+       Reem Kufi's extremes are shallower than Aref Ruqaa's, hence 0.08em. */
     display: inline-block;
-    padding-block: 0.14em;
-    margin-block: -0.14em;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
   }
 
   .hairline-gold {

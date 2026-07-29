@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { MapPin, Clock, Phone, Wallet, Navigation, QrCode } from 'lucide-react'
+import { MapPin, Clock, Phone, Navigation, QrCode } from 'lucide-react'
 import { useLang } from '../context/LanguageContext.jsx'
 import { VISIT, FACTS, UI } from '../i18n/content.js'
 import { SectionHeading, Reveal, CornerFrame, CalligraphyWash } from './ui/Primitives.jsx'
 
-/** Opening hours run 08:00 → 03:00, so "open" wraps past midnight. */
+/** Opening hours run 08:00 → 02:00, so "open" wraps past midnight. */
 function useIsOpen() {
   const [open, setOpen] = useState(false)
   useEffect(() => {
     const check = () => {
       const h = new Date().getHours()
-      setOpen(h >= 8 || h < 3)
+      setOpen(h >= 8 || h < 2)
     }
     check()
     const id = setInterval(check, 60_000)
@@ -34,7 +34,6 @@ export default function Visit() {
       href: FACTS.phoneHref,
       numeric: true,
     },
-    { icon: Wallet, label: VISIT.cards.price, value: FACTS.price },
   ]
 
   return (
@@ -66,7 +65,7 @@ export default function Visit() {
         </Reveal>
 
         {/* Info cards */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card, i) => {
             const Icon = card.icon
             const Wrapper = card.href ? 'a' : 'div'

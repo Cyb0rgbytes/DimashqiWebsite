@@ -1,5 +1,6 @@
 import { Phone, MapPin, Clock, ArrowUp } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { useLang } from '../context/LanguageContext.jsx'
 import { BRAND, FACTS, NAV, UI } from '../i18n/content.js'
 import { Ornament, Logo, CalligraphyWash } from './ui/Primitives.jsx'
@@ -17,8 +18,10 @@ export default function Footer() {
       <div className="shell relative px-5 py-16 sm:px-8 sm:py-20">
         {/* Wordmark */}
         <div className="text-center">
-          <Logo className="mx-auto mb-6 h-20 w-20 sm:h-24 sm:w-24" />
-          <h2 className="font-display text-4xl leading-[1.5] sm:text-5xl">
+          <Link to="/" className="inline-block">
+            <Logo className="mx-auto mb-6 h-20 w-20 sm:h-24 sm:w-24" />
+          </Link>
+          <h2 className="font-display text-4xl font-bold leading-[1.3] sm:text-5xl">
             <span className="text-gilded">{t(BRAND).name}</span>
           </h2>
           <p className="font-eyebrow mt-3 text-[0.62rem] uppercase tracking-widest2 text-cream-300/55">
@@ -36,7 +39,6 @@ export default function Footer() {
 
           <FooterCol icon={Clock} title={{ ar: 'ساعات العمل', en: 'Opening Hours' }}>
             <p className="leading-loose">{t(FACTS.hours)}</p>
-            <p className="mt-2 text-cream-300/55">{t(FACTS.price)}</p>
           </FooterCol>
 
           <FooterCol icon={Phone} title={{ ar: 'تواصل معنا', en: 'Contact' }}>
@@ -50,15 +52,13 @@ export default function Footer() {
             <p className="font-eyebrow text-[0.6rem] uppercase tracking-widest text-gold-500">
               {t({ ar: 'روابط سريعة', en: 'Quick Links' })}
             </p>
+            {/* Real links to real pages — /story, /menu, /visit … */}
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-cream-200/70 lg:grid-cols-1">
               {NAV.slice(1).map((item) => (
                 <li key={item.id}>
-                  <button
-                    onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' })}
-                    className="transition-colors hover:text-gold-300"
-                  >
+                  <Link to={item.path} className="transition-colors hover:text-gold-300">
                     {t(item)}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
