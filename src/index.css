@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ornament: #c9a227;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0b0908;
+  }
+
+  body {
+    @apply bg-night-900 text-cream-100 antialiased;
+    font-family: 'Tajawal', 'Jost', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Latin UI font when the site is in English */
+  html[data-lang='en'] body {
+    font-family: 'Jost', 'Tajawal', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: rgba(201, 162, 39, 0.35);
+    color: #fbf6ec;
+  }
+
+  /* Slim, gilded scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #12100d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #7c5c13, #c9a227);
+    border-radius: 999px;
+    border: 2px solid #12100d;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Display type — swaps calligraphic Arabic for a Garamond in English */
+  .font-display {
+    font-family: 'Aref Ruqaa', 'Cormorant Garamond', serif;
+  }
+  html[data-lang='en'] .font-display {
+    font-family: 'Cormorant Garamond', 'Aref Ruqaa', serif;
+  }
+
+  .font-body-serif {
+    font-family: 'Amiri', 'Cormorant Garamond', serif;
+  }
+  html[data-lang='en'] .font-body-serif {
+    font-family: 'Cormorant Garamond', 'Amiri', serif;
+  }
+
+  .font-eyebrow {
+    font-family: 'Reem Kufi', 'Jost', sans-serif;
+  }
+  html[data-lang='en'] .font-eyebrow {
+    font-family: 'Jost', 'Reem Kufi', sans-serif;
+  }
+
+  /* Arabic is cursive — letter-spacing pulls the joins apart and turns a word
+     like "ما يميّزنا" into disconnected fragments. The tracking-* utilities are
+     meant for the Latin eyebrows only, so neutralise them in Arabic. */
+  html:not([data-lang='en']) .font-eyebrow {
+    letter-spacing: normal;
+  }
+
+  /* Gilded text */
+  .text-gilded {
+    background-image: linear-gradient(
+      100deg,
+      #7c5c13 0%,
+      #c9a227 22%,
+      #f4e7bd 42%,
+      #c9a227 62%,
+      #8a6a1a 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 8s linear infinite;
+    /* An inline box paints its background over the font's content area only, so
+       Aref Ruqaa's tall ascenders and deep descenders fall outside the gradient
+       and vanish. inline-block makes the paint area follow the line box, and the
+       padding buys headroom for the extremes — cancelled by the negative margin
+       so nothing shifts. */
+    display: inline-block;
+    padding-block: 0.14em;
+    margin-block: -0.14em;
+  }
+
+  .hairline-gold {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(201, 162, 39, 0.15) 12%,
+      rgba(201, 162, 39, 0.65) 50%,
+      rgba(201, 162, 39, 0.15) 88%,
+      transparent
+    );
+  }
+
+  /* Frosted card with a soft gold rim */
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(36, 30, 25, 0.72) 0%,
+      rgba(18, 16, 13, 0.78) 100%
+    );
+    border: 1px solid rgba(201, 162, 39, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(201, 162, 39, 0.42);
+  }
+
+  /* Film grain over dark photography */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Arabesque lattice used behind several sections */
+  .arabesque {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23C9A227' stroke-width='0.7' stroke-opacity='0.5'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Cpath d='M30 12 L48 30 L30 48 L12 30 Z'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-all duration-300;
+    background-image: linear-gradient(100deg, #a8801c, #e2c77c 45%, #a8801c);
+    background-size: 200% auto;
+    color: #17130d;
+    box-shadow: 0 10px 30px -12px rgba(201, 162, 39, 0.7);
+  }
+  .btn-gold:hover {
+    background-position: right center;
+    box-shadow: 0 16px 40px -12px rgba(201, 162, 39, 0.85);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3 text-sm font-semibold tracking-wide transition-all duration-300;
+    border-color: rgba(201, 162, 39, 0.45);
+    color: #f3e9d2;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(201, 162, 39, 0.9);
+    background-color: rgba(201, 162, 39, 0.1);
+  }
+
+  .section-pad {
+    @apply px-5 py-24 sm:px-8 md:py-32;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-7xl;
+  }
+}
+
+@layer utilities {
+  /* Latin digit runs (phone numbers, plus codes) keep their own direction
+     inside an RTL line — without this, "02 642 2220" renders as "2220 642 02". */
+  .num-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .mask-fade-y {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
